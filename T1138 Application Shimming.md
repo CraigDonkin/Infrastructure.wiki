@@ -27,6 +27,8 @@ sdb-explorer -r <path to sdb> -a <application to be shimmed>
 ```
 
 - <https://www.youtube.com/watch?v=vs4eT20l3RY>
+- The following is only available in the 32bit version of the tool
+  - Injectdll was missing in the 64bit version of the tool
 - Install Application Compatibility Toolkit from the Windows Assessment and Deployment Kit
 - %ProgramFiles(x86)\Windows Kits\10\Assessment and Deployment Kit\Application Compatibility Toolkit\Compatibility Administrator (xx-bit)\Compatadmin.exe
 - launch with the /x command 
