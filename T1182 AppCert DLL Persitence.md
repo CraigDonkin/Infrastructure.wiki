@@ -11,6 +11,7 @@
 ## Method
 
 - Create a 64-bit DLL 
+- Could also use metasploit to make this
 
 
 
