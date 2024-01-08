@@ -70,5 +70,8 @@ https://github.com/byt3bl33d3r/pth-toolkit
 
 - Use the `pth` command
 - Needs to be run as admin
+- This uses Mimikatz 
 
 `pth <domain\user> <NTLM hash>`
+
+- Once run, you can then execute commands while impersonating the user you specified. 
