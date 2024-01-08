@@ -22,6 +22,7 @@ Rubeus.exe dump
 
 ```
 Rubeus.exe dump /luid:<luid> /service:<service>
+```
 
 * The `/nowrap` option will format the base64 onto a single line.
 
