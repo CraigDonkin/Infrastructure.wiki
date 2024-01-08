@@ -75,3 +75,4 @@ https://github.com/byt3bl33d3r/pth-toolkit
 `pth <domain\user> <NTLM hash>`
 
 - Once run, you can then execute commands while impersonating the user you specified. 
+- The command `rev2self` will revert the listener back to the original user. 
