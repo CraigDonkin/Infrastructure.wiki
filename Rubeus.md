@@ -7,7 +7,9 @@ https://github.com/GhostPack/Rubeus
     * If it is run from an admin shell, it will get kerberos tickets for every session on the compromised host. 
 
 ```
-Rubeus.exe triarge
+Rubeus.exe triage
+```
+
 
 
 # Kerberoast
