@@ -18,10 +18,32 @@
 
 - Use ProcMon to identify phantom COM objects
 
-  - Look for RegOpenKey failures
-    - Look for ones that are not in HKCU
+```
+Operation is RegOpenKey
+Result is NAME NOT FOUND
+Path ends with InprocServer32
+```
+
+- Look for CLSID that aren't opened that often.
+
+- Look for RegOpenKey failures
+
+- Look for ones that are not in HKCU
+
+- Verify with Powershell that it exists in HKLM but not in HKCU
+
+```
+Get-Item -Path "HKLM:\<path to CLSID>
+Get-Item -Path "HKCU:\<path to CLSID>
+```
 
 - Plant malicious dll in each missing key
+
+```
+New-Item -Path "HKCU:Software\Classes\CLSID" -NAME "{CLSID"}"
+New-Item -Path "HKCU:Software\Classes\CLSID\<CLSID> -Name "InprocServer32" -Value <payload>
+New-ItemProperty -Path "HKCU:Software\Classes\CLSID\<CLSID>\InprocServer32" -Name "ThreadingModel" -Value "Both"
+
 
 - Use ProcMon to monitor the load image event to see if malicious DLL is being loaded
 
@@ -35,7 +57,18 @@
   - EventViewer has Auto elevate inclouded in manifest
 - Requires Administrator Privs to modify the key
 
+## acCOMplice
 
+- This tool can identify potential COM Hijacks from the output of Process Monitor
+
+https://github.com/nccgroup/acCOMplice
+
+```
+Import-Module .\ComHijackToolkit.ps1
+Extract-HijackableKeysFromProcmonCSV -CSVfile <file.csv>
+```
+
+- Or find missing libraries with `Find-MissingLibraries`
 
 ### Resources
 
@@ -44,3 +77,5 @@
 <https://github.com/enigma0x3/Misc-PowerShell-Stuff/blob/master/Invoke-EventVwrBypass.ps1> 
 
 <https://www.cyberbit.com/blog/endpoint-security/com-hijacking-windows-overlooked-security-vulnerability/>
+
+https://pentestlab.blog/2020/05/20/persistence-com-hijacking/
