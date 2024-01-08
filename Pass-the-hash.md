@@ -69,5 +69,6 @@ https://github.com/byt3bl33d3r/pth-toolkit
 # Cobalt Strike
 
 - Use the `pth` command
+- Needs to be run as admin
 
 `pth <domain\user> <NTLM hash>`
