@@ -1,8 +1,21 @@
-Rubeus
+# Rubeus
 
 https://github.com/GhostPack/Rubeus
 
-Looks like an interesting tool to poke around a bit more with
+#Extract kerberos tickets
+* This will list the Kerberos tickets in the current session. 
+    * If it is run from an admin shell, it will get kerberos tickets for every session on the compromised host. 
 
-It is a C# toolset for raw kerberos interaction and abuses 
+```
+Rubeus.exe triarge
+
+
+# Kerberoast
+
+```
+Rubeus.exe kerberoast
+```
+
+
+
 
