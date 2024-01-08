@@ -16,6 +16,8 @@
 
 ## Technique
 
+### With process monitor
+
 - Use ProcMon to identify phantom COM objects
 
 ```
@@ -48,17 +50,7 @@ New-ItemProperty -Path "HKCU:Software\Classes\CLSID\<CLSID>\InprocServer32" -Nam
 
 - Use ProcMon to monitor the load image event to see if malicious DLL is being loaded
 
-  
-
-## Hijacking Event Viewer
-
-- HKEY_LOCAL_MACHINE\SOFTWARE\Classes\mscfile\shell\open\command 
-  - Change the default to point to malicious binary
-- Opening apps such as event viewer , whcih open MMC will cause the malicious binary to load
-  - EventViewer has Auto elevate inclouded in manifest
-- Requires Administrator Privs to modify the key
-
-## acCOMplice
+### With acCOMplice
 
 - This tool can identify potential COM Hijacks from the output of Process Monitor
 
@@ -69,7 +61,26 @@ Import-Module .\ComHijackToolkit.ps1
 Extract-HijackableKeysFromProcmonCSV -CSVfile <file.csv>
 ```
 
-- Or find missing libraries with `Find-MissingLibraries`
+- Or find missing libraries with `Find-MissingLibraries`  
+
+### Task Scheduler 
+
+- Script such as https://github.com/enigma0x3/Misc-PowerShell-Stuff/blob/master/Get-ScheduledTaskComHandler.ps1 can be used to check scheduled tasks for tasks vulnerable to COM Hijacking. 
+
+- Check for scheduled tasks that trigger when a user logs in.
+- Verify that the CLSID exists in HKLM but not HKCU
+- Follow the steps above to add a duplicate entry to HKCU that loads the malicious DLL. 
+
+
+## Example - Hijacking Event Viewer
+
+- HKEY_LOCAL_MACHINE\SOFTWARE\Classes\mscfile\shell\open\command 
+  - Change the default to point to malicious binary
+- Opening apps such as event viewer , whcih open MMC will cause the malicious binary to load
+  - EventViewer has Auto elevate inclouded in manifest
+- Requires Administrator Privs to modify the key
+
+
 
 ### Resources
 
