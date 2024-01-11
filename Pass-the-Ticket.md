@@ -12,6 +12,10 @@
 
 - Pass a TGT into the new LUID
 
+`Rubeus.exe ptt /luid:<luid> /ticket:<ticket>`
+
+- If using CS can use the steal_token to impersonate the process created in the first step. 
+
 ## Mimikatz
 
 - Use mimikatz to get all the kerberos tickets
