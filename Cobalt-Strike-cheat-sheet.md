@@ -55,4 +55,33 @@ If the process is closed the beacon is lost.
 inject <pid> <process architecture x64> <listener name>
 ```
 
+#Lateral Movement
 
+## Jump command
+```
+jump <method> <target> <listener>
+```
+
+Methods:
+
+```
+psexec
+psexec64
+psexec_psh
+winrm
+winrm64
+```
+
+## Remote-exec command
+
+```
+remote-exec <method> <target> <command>
+```
+
+Methods:
+
+```
+psexec
+winrm
+wmi
+```
