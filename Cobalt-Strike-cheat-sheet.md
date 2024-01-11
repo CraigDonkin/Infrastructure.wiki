@@ -24,6 +24,20 @@ Execute a local .NET executable as a post exploitation job.
 
 `steal_token <pid>`
 
+## Token store
+
+Tokens cannot be transferred between beacons.
+
+```
+token-store steal <pid>
+token-store show
+token-store use <token id>
+token-store remove <token id>
+token-store remove-all
+```
+
+
+
 When finished:
 
 `rev2self`
