@@ -28,7 +28,7 @@ When finished:
 
 `rev2self`
 
-`make_token <username> <password>
+`make_token <username> <password>`
 
 ## Token store
 
@@ -85,3 +85,16 @@ psexec
 winrm
 wmi
 ```
+
+WMI can only be used once per security context per beacon. To use WMI from one beacon as two different users use the spawn commands to perform the WMI execution from a different process. 
+
+
+# Session passing
+
+To spawn a session for a listener use:
+
+`spawn listener`
+
+To spawn a sesssion for a specific user use:
+
+`spawn <domain\user> <password> listener`
