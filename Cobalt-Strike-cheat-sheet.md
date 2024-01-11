@@ -28,6 +28,8 @@ When finished:
 
 `rev2self`
 
+`make_token <username> <password>
+
 ## Token store
 
 Tokens cannot be transferred between beacons.
@@ -42,5 +44,15 @@ token-store remove-all
 When finished:
 
 `rev2self`
+
+#Process injection
+
+Injects shellcode into a process. 
+Need to be an elevated context to inject into processes owned by other users. 
+If the process is closed the beacon is lost.
+
+```
+inject <pid> <process architecture x64> <listener name>
+```
 
 
