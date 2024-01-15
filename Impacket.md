@@ -1,6 +1,6 @@
 # Impacket
 
-<https://github.com/SecureAuthCorp/impacket>
+https://github.com/fortra/impacket
 
 [TOC]
 
@@ -550,6 +550,14 @@ python psexec.py -k -n DOMAIN/USERNAME@IP cmd
 ```
 
 - <https://artkond.com/2016/12/18/pivoting-kerberos/> 
+
+## TicketConverter
+
+- If you have a ticket in kirbi format, you can convert it into ccache format for impacket. 
+- Make sure the kirbi ticket is in base64 encoding and saved in `<username>.kirbi`
+
+`python3 ticketConverter.py <user.kirbi> <user.ccache>
+
 
 ## wmiexec
 
