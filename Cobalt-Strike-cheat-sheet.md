@@ -122,6 +122,7 @@ To spawn a sesssion for a specific user use:
 ```
 powershell New-NetFirewallRule -DisplayName "<something>" -Direction Inbound -Protocol TCP -Action Allow -LocalPort 8080
 powershell Remove-NetFirewallRule -DisplayName "<as above>"
+```
 
 ```
 rportfwd 8080 127.0.0.1 80
