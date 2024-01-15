@@ -112,3 +112,12 @@ To spawn a sesssion for a specific user use:
 `socks <port> socks5 disableNoAuth <username> <password> enableLogging`
 
 - Configure proxychains to use the teamserver IP and port specified
+
+# Reverse port forward
+
+- To create a reverse port forward to relay traffic between two hosts
+- To bind port 8080 on the compromised host
+
+```
+rportfwd 8080 127.0.0.1 80
+```
