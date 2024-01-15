@@ -554,9 +554,11 @@ python psexec.py -k -n DOMAIN/USERNAME@IP cmd
 ## TicketConverter
 
 - If you have a ticket in kirbi format, you can convert it into ccache format for impacket. 
-- Make sure the kirbi ticket is in base64 encoding and saved in `<username>.kirbi`
+- Make sure the kirbi ticket is decoded from base64 encoding and saved in `<username>.kirbi`
 
-`python3 ticketConverter.py <user.kirbi> <user.ccache>
+`echo -en <base64 ticket> | base64 -d > <user>.kirbi`
+
+`python3 ticketConverter.py <user.kirbi> <user.ccache>`
 
 
 ## wmiexec
