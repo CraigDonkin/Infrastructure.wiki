@@ -99,4 +99,16 @@ To spawn a sesssion for a specific user use:
 
 `spawn <domain\user> <password> <listener>`
 
+# Socks proxy
 
+- Only SOCKS5 supports authentication
+- Might need to set `sleep` to 0 otherwise proxied tools will timeout, but this makes things noisier. 
+- SOCKS4a:
+
+`socks <port>`
+
+- SOCKS5:
+
+`socks <port> socks5 disableNoAuth <username> <password> enableLogging`
+
+- Configure proxychains to use the teamserver IP and port specified
