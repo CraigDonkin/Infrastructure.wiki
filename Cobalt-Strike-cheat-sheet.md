@@ -116,8 +116,15 @@ To spawn a sesssion for a specific user use:
 # Reverse port forward
 
 - To create a reverse port forward to relay traffic between two hosts
-- To bind port 8080 on the compromised host
+- To bind port 8080 on the compromised host to the team server
 
 ```
 rportfwd 8080 127.0.0.1 80
 ```
+
+- then target port 8080 on the compromised host from other servers to relay the traffic. 
+
+```
+http://<compromised-IP>:8080
+```
+
