@@ -117,14 +117,21 @@ To spawn a sesssion for a specific user use:
 
 - To create a reverse port forward to relay traffic between two hosts
 - To bind port 8080 on the compromised host to the team server
+- First create an allow rule through the firewall with powershell, you can also delete a rule you created. 
+
+```
+powershell New-NetFirewallRule -DisplayName "<something>" -Direction Inbound -Protocol TCP -Action Allow -LocalPort 8080
+powershell Remove-NetFirewallRule -DisplayName "<as above>"
 
 ```
 rportfwd 8080 127.0.0.1 80
+
 ```
 
 - then target port 8080 on the compromised host from other servers to relay the traffic. 
 
 ```
 http://<compromised-IP>:8080
+
 ```
 
