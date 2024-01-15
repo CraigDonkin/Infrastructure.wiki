@@ -93,8 +93,10 @@ WMI can only be used once per security context per beacon. To use WMI from one b
 
 To spawn a session for a listener use:
 
-`spawn listener`
+`spawn <listener>`
 
 To spawn a sesssion for a specific user use:
 
-`spawn <domain\user> <password> listener`
+`spawn <domain\user> <password> <listener>`
+
+
