@@ -28,7 +28,7 @@ Encrypted credentials are stored in:
 C:\Users\<username>\AppData\Local\Microsoft\Credentials
 ```
 
-Credentials stored by scheduled tasks are stored in:
+Credentials stored by scheduled tasks are stored in (requires admin to access):
 
 ```
 C:\Windows\System32\config\systemprofile\AppData\Local\Microsoft\Credentials\
