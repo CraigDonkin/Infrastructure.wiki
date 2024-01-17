@@ -136,3 +136,8 @@ http://<compromised-IP>:8080
 
 ```
 
+#Jobs
+
+To view jobs run `jobs`
+
+To kill a job use `jobkill <JID>` or `kill <PID>`
