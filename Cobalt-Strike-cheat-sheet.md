@@ -136,8 +136,17 @@ http://<compromised-IP>:8080
 
 ```
 
-#Jobs
+# Jobs
 
 To view jobs run `jobs`
 
 To kill a job use `jobkill <JID>` or `kill <PID>`
+
+# Credential manager
+
+- To view a user's vaults:
+
+```
+run vaultcmd /list
+run vaultcmd /listcreds:"<vault name>" /all 
+```
