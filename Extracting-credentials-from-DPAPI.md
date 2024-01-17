@@ -22,9 +22,20 @@ mimikatz vault::list
 
 # Credential locations
 
+Encrypted credentials are stored in:
+
 ```
 C:\Users\<username>\AppData\Local\Microsoft\Credentials
 ```
+
+Credentials stored by scheduled tasks are stored in:
+
+```
+C:\Windows\System32\config\systemprofile\AppData\Local\Microsoft\Credentials\
+```
+
+
+
 
 # Master Key
 
