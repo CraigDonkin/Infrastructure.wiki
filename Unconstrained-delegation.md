@@ -47,6 +47,14 @@ Rubeus monitor /interval:<interval> /targetuser:<user>
 ```
 Rubeus.exe dump /luid:<luid> /nowrap
 ```
+
+* Use Rubeus with monitor
+
+```
+Rubeus monitor /interval:<interval> /nowrap
+Rubeus monitor /interval:<interval> /targetuser:<user>
+```
+
 * Use mimikatz
 
 ```
