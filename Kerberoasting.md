@@ -5,7 +5,7 @@
   - "a unique identifier of a service instance. SPNs are used by kerberos authentication to associate a service instance with a service logon account"
 - Crack the service account plaintext password offline 
 
-## General Procss
+## General Process
 
 1. Attacker gets a TGT from the domain controller after authenticating to the domain with some compromise creds
 2. The attacker uses the TGT to issue a service ticket request for a SPN in the form sname/host 
