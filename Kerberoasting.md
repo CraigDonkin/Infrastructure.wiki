@@ -1,6 +1,5 @@
 <toc>
 
-
 # Kerberoasting Notes
 
 - Request Service Ticket (TGS) for any service that has a registered SPN in a user or computer account in AD
