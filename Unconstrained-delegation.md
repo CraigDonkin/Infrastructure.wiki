@@ -39,6 +39,7 @@ Rubeus monitor /interval:<interval> /targetuser:<user>
 # Force authentication
 
 * Use a coercion method to force authentication from a target to the host that supports unconstrained delegation. 
+* If capturing a machine account TGT you would need to use S4U2SELF
 
 # Extract TGT 
 
