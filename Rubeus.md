@@ -10,6 +10,14 @@ https://github.com/GhostPack/Rubeus
 Rubeus.exe triage
 ```
 
+* Monitor time is in seconds. You can use `/runfor:<seconds>` to set a period. 
+* If trying to target a specific user then use `/targetuser:<user>`
+
+```
+Rubeus monitor /interval:<interval> /nowrap
+Rubeus monitor /interval:<interval> /targetuser:<user>
+```
+
 ## Extract kerberos tickets
 
 * Use the dump command. If low privileged it will only dump tickets for current user, if high privileged it will dump tickets for every session.
