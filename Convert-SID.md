@@ -12,3 +12,5 @@ Get-ADObject -IncludeDeletedObjects -Filter "objectSid -eq '$sid'" | Select-Obje
 
 ```
 wmic useraccount where sid='<sid>' get name
+wmic group where sid='<sid>' get name
+```
