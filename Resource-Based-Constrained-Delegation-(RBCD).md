@@ -15,7 +15,9 @@
 * Then perform a PTT and impersonate the user. 
 
 
-# Enumerating domain computers and vie ACL
+# Enumerating domain computers and their ACL
+
+* With PowerView:
 
 ```
 powershell Get-DomainComputer | Get-DomainObjectAcl -ResolveGUIDs | ? { $_.ActiveDirectoryRights -match "WriteProperty|GenericWrite|GenericAll|WriteDacl" -and $_.SecurityIdentifier -match "S-1-5-21-569305411-121244042-2357301523-[\d]{4,10}" }
