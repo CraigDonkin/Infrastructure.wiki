@@ -4,7 +4,7 @@
 # How many computers can be added?
 
 ```
-powershell Get-DomainObject -Identity "DC=dev,DC=cyberbotic,DC=io" -Properties ms-DS-MachineAccountQuota
+powershell Get-DomainObject -Identity "DC=<DC>,DC=<DC>,DC=<DC>" -Properties ms-DS-MachineAccountQuota
 ```
 
 ```
