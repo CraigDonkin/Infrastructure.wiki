@@ -15,8 +15,16 @@
 Get-NetComputer -Unconstrained
 ```
 
+## ADSearch
+
 ```
 ADSearch.exe --search "(&(objectCategory=computer)(userAccountControl:1.2.840.113556.1.4.803:=524288))" --attributes samaccountname,dnshostname
+```
+
+## NetExec
+
+```
+nxc ldap <ip> -u <username> -p <password> --trusted-for-delegation
 ```
 
 # Enumerate cached TGT
