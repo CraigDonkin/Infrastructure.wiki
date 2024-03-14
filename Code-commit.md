@@ -5,3 +5,8 @@ git  config --global credential.UseHttpPath true
 ```
 git clone https://git-codecommit.BLAH.amazonaws.com/BLAH/BLAH/
 ```
+
+```
+git config --global user.name "FIRST_NAME LAST_NAME"
+git config --global user.email "MY_NAME@example.com"
+```
