@@ -94,7 +94,46 @@ WPA3 Authentication
 5. Once confirms validate, the AP and client proceed to the 4-way handshake (or an equivalent key derivation step) to derive the Pairwise Transient Key (PTK) and install encryption keys for data traffic.
 6. Optionally, Protected Management Frames (PMF) and forward secrecy protections are enforced; SAE provides forward secrecy so compromise of the passphrase does not expose past session keys.
 
+# Changing the region setting for Wireless Interface
 
+```
+iw reg get
+iw reg set <region>
+```
 
+# Increase interface power to the maximum
 
- 
+```
+ifconfig <interface> down
+iwconfig <interface> txpower <value>
+ifconfig <interface> up
+```
+
+# Check driver capabilities of interface
+
+```
+iw list
+```
+
+# Scan available WiFi Netwokrs
+
+```
+iwlist <interface> scan | grep 'Cell\|Quality\|ESSID\|IEEE'
+``` 
+
+# Changing channel & frequency of interface
+
+```
+iwlist <interface> channel
+ifconfig <interface> down
+iwconfig <interface> channel <channel>
+ifconfig <interface> up
+```
+
+```
+iwlist <interface> frequency | grep Current
+ifconfig <interface> down
+iwconfig <interface> freq <frequency>
+ifconfig <interface> up
+```
+
