@@ -206,3 +206,81 @@ iw <interface> set monitor control
 ifconfig <interface> up 
 
 ```
+
+* With Airmon:
+
+```
+airmon-ng start <interface>
+```
+
+* iwconfig will show Mode:Monitor if it is in monitor mode.
+
+
+# Aircrack-ng
+
+## Airmon-ng
+
+* Can enable or disable monitor mode on a wireless interface
+
+```
+airmon-ng start <interface>
+```
+
+* Or on a specific channel:
+
+```
+airmon-ng start <interface> <channel>
+```
+
+
+* iwconfig will show Mode:Monitor if it is in monitor mode.
+
+* To check for interfering processes and then kill them run the following:
+
+```
+airmon-ng check
+airmon-ng check kill
+```
+
+* To stop the monitor mode:
+
+```
+airmon-ng stop <interfacename>
+```
+
+## Airodump-ng
+
+* Captures packets
+* Captures WEP IVs and WPA/WPA2 handshakes
+* Interface needs to be in monitor mode first
+* Will scan on 2.4Ghz band
+* The -w or --write will save the output
+
+```
+airodump-ng <interface> -w <filename>
+```
+
+* To dump on a specific channel:
+
+```
+airodump-ng -c <channel> <interface>
+airodump-ng -c <channel>,<channel>,<channel> <interface>
+``` 
+* To scan on a different band
+    * a - 5Ghz
+    * b - 2.4Ghz
+    * g - 2.4Ghz
+
+```
+airodump-ng <interface> --band <a,b,g>
+```
+
+* The output will show the available APs at the top, and then the clients connected to the Wi-Fi network below that. 
+* When using the write option the following files will be generated
+    * .cap
+    * .csv
+    * .kismet.csv
+    * .kismet.netxml
+    * .log.csv
+
+
