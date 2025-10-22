@@ -302,4 +302,41 @@ airgraph-ng -i <file>.csv -g CAPR -o <output name>
 airgraph-ng -i <file>.csv -g CPG -o <output name>
 ```
 
+## Airplay-ng
 
+* Used to inject frames.
+* Generates traffic that can be used when cracking WEP and WPA-PSK keys
+* Implements the following attacks
+    * Attack 0: Deauthentication
+    * Attack 1: Fake authentication
+    * Attack 2: Interactive packet replay
+    * Attack 3: ARP request replay attack
+    * Attack 4: KoreK chopchop attack
+    * Attack 5: Fragmentation attack
+    * Attack 6: Cafe-latte attack
+    * Attack 7: Client-oriented fragmentation attack
+    * Attack 8: WPA Migration Mode
+    * Attack 9: Injection test
+
+* For deauthantication you can also uise the --death flag. 
+
+### Deauthentication attack
+
+* Disconnects clients from the AP
+* Need the interface to be in monitor mode
+* Run the following and see if the message "Injection is working!" is returned:
+
+```
+airplay-ng --test <interface>
+```
+
+* To deauthenticate run airodump-ng to identify APS and clients and then run the command:
+
+```
+airodump-ng <interface>
+aireplay-ng -0 5 -a <MAC address of AP> -c <MAC address of target client> <interface>
+```
+
+* If you don't use the -c flag then all clients will be deauthenticated
+* If continuing to run airodump at the same time you will capture the four-way handshake when the client disconnects and reconnects.
+    * The client disconnecting and reconnecting can be seen in the increase in Lost packets and Frames count. 
