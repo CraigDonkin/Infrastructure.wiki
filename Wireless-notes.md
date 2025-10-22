@@ -283,4 +283,23 @@ airodump-ng <interface> --band <a,b,g>
     * .kismet.netxml
     * .log.csv
 
+## Airgraph-ng
+
+* Python script for generating a graphical representation of the wireless networks.
+* Uses the CSV files made by airodump-ng
+* Clients - AP Relationship graph
+    * Shows the connections between clients and APs
+    * The graph will show the AP colour-coded by the encryption type
+        * Green = WPA
+        * Red = Open
+        * Black = Unknown
+        * Yellow = WEP
+* Clients probe graph
+    * Shows the probed networks by clients
+
+```
+airgraph-ng -i <file>.csv -g CAPR -o <output name> 
+airgraph-ng -i <file>.csv -g CPG -o <output name>
+```
+
 
