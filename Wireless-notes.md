@@ -1,3 +1,56 @@
+# Connecting to a Wi-Fi network from Linux CLI
+
+* Identify available networks:
+
+```
+iwlist <interface> s | grep 'Cell\|Quality\|ESSID\|IEEE'
+```
+
+* Create a configuration file for the wireless network:
+
+```
+#WEP
+network={
+    ssid="<SSID>"
+    key_mgmt=NONE
+    wep_key0=<key>
+    wep_tx_keyidx=0
+}
+```
+```
+#WPA
+network={
+    ssid="<SSID>"
+    psk="<PSK>"
+    #comment line below if not WPA3
+    key_mgmt=SAE
+}
+```
+```
+# WPA Enterprise
+network={
+  ssid="<SSID>"
+  key_mgmt=WPA-EAP
+  identity="<domain>\<username>"
+  password="<password>"
+}
+```
+
+* Use wpa_supplicant to connect
+
+```
+wpa_supplicant -c <config> -i <interface>
+
+```
+
+* Might need to get an IP from dhclient:
+
+```
+dhclient <interface>
+```
+
+
+
 # Authentication types
 
 * Wired Equivalent Privacy (WEP)
@@ -340,3 +393,53 @@ aireplay-ng -0 5 -a <MAC address of AP> -c <MAC address of target client> <inter
 * If you don't use the -c flag then all clients will be deauthenticated
 * If continuing to run airodump at the same time you will capture the four-way handshake when the client disconnects and reconnects.
     * The client disconnecting and reconnecting can be seen in the increase in Lost packets and Frames count. 
+
+* For WEP to only capture the IVs use the --ivs option
+
+## Airdecap-ng
+
+* Used to decrypt WEP/WPA/WPA2 capture files if you have the hexadecimal WEP key or the passphrase
+* Outputs a new file ending -dec.cap
+
+* To remove wireless headers from an unencrypted capture file:
+
+```
+airdecap-ng -b <bssid> <pcap>
+```
+* To decrypt a WEP capture:
+    * the key is in hexadecimal format
+
+```
+airdecap-ng -w <WEP KEY> <pcap>
+```
+
+* To decrypt WPA encrypted capture:
+    * The ESSID is the name of the network
+```
+airdecap-ng -p <passphrase> <pcap> -e essid
+```
+
+## Aircrack-ng
+
+* This is used to crack WEP/WPA/WPA2 that use PSK or PMKID
+* Offline attack
+* Benchmark the host first, the output will show how many passphrases per second can be cracked.
+
+```
+aircrack-ng -S
+```
+
+* To crack WEP you need to have a decent amount of IVs
+
+```
+aircrack-ng -K <file>.ivs
+```
+
+* To crack WPA you need to have captured the 4-way handshake. 
+* To crack WPA PSK dictionary method is needed. 
+
+```
+aircrack-ng <pcap> -w <wordlist>
+```
+
+
