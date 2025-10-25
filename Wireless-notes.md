@@ -49,7 +49,12 @@ wpa_supplicant -c <config> -i <interface>
 dhclient <interface>
 ```
 
+## NMCLI
 
+```
+nmcli radio wifi on
+nmcli device wifi connect "<SSID>" password "<password>"
+```
 
 # Authentication types
 
