@@ -54,6 +54,7 @@ dhclient <interface>
 ```
 nmcli radio wifi on
 nmcli device wifi connect "<SSID>" password "<password>"
+nmcli device wifi connect <MAC of AP> password <password> hidden yes
 ```
 
 # Authentication types
