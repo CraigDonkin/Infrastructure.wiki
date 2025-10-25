@@ -485,6 +485,18 @@ mdk3 <interface> p -f <wordlist> -t <MAC of AP>
 ```
 
 
+# MAC Filtering
+
+* Spoof MAC to match an already connected client.
+* Disconnect the already connected client via deauth attack. 
+* To avoid collisions try to run on a different band. 2.4ghz vs 5ghz
+
+```
+macchanger <interface>
+ifconfig <interface> down
+macchanger <interface> -m <mac>
+ifconfig <interface> up 
+```
 
 
 
